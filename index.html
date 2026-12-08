@@ -118,6 +118,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .sw{position:relative;display:grid;grid-template-columns:clamp(150px,13vw,220px) repeat(6,minmax(0,1fr));outline:1.5px solid #9dbac3;outline-offset:-1px;border-radius:12px;overflow:clip;background:#fff;transform-origin:0 0}
 .sw>.c{padding:6px 12px;display:flex;align-items:center;min-height:50px;min-width:0}
 .sw>.c.alt{background:#f7fbfc}
+.sw>.c:not(.ph):not(.corner){border-top:1px solid var(--line)}
 .sw>.lane{border-left:0;background:var(--panel);gap:9px;padding:6px 10px 6px 12px;font-weight:700;color:var(--deep);font-size:13.5px;line-height:1.2;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
 .sw>.lane.alt{background:#e8f3f7}
 .lane .di,.mrow .di{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--tealBtn);color:#fff}
@@ -133,11 +134,11 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 /* Stacked full map for tablets and phones: a stage band, then one row per department */
 .swm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px;align-items:start}
 .mst{outline:1.5px solid #9dbac3;outline-offset:-1px;border-radius:12px;overflow:clip;background:#fff}
-.mst .mhead{min-height:0;position:sticky;top:0;z-index:2}
+.mst .mhead{min-height:0;position:sticky;top:0;z-index:4}
 .mrow{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);gap:10px;align-items:center;padding:7px 10px}
 .mrow:nth-child(even){background:#f7fbfc}
-.mrow .ln{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--deep);font-size:12.5px;line-height:1.2;text-transform:uppercase;overflow-wrap:anywhere}
-.rc.no{background:none;color:var(--soft);font-style:italic;padding-inline:4px}
+.mrow+.mrow{border-top:1px solid var(--line)}
+.mrow .ln{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--deep);font-size:12.5px;line-height:1.2;text-transform:uppercase;overflow-wrap:break-word;min-width:0}
 
 .mind{flex:1;min-height:0;position:relative;overflow:hidden;background:#f6fafc radial-gradient(#cfe2e9 1.2px,transparent 1.3px) 0 0/22px 22px;cursor:grab;touch-action:none;user-select:none}
 .mind[hidden]{display:none}
@@ -223,7 +224,7 @@ body.ab .about{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  .tile{padding:6px 8px;gap:8px;min-height:44px}.tile .ic{width:28px;height:28px}.tile .tn{font-size:12.5px}
  .map{padding:8px}
- .mrow .lane .di,.mrow .di{width:26px;height:26px}.rc{font-size:12.5px;padding:3px 9px}.box{padding:6px;gap:4px}
+ .mrow{grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:8px;padding:7px 8px}.mrow .ln{font-size:11.5px;gap:6px}.mrow .di{width:24px;height:24px}.rc{font-size:12.5px;padding:3px 9px}.box{padding:6px;gap:4px}
  .tabs button{padding:6px 4px;font-size:13px;white-space:nowrap}
  .mctl{left:10px;right:10px;bottom:10px;justify-content:center;gap:4px;padding:5px}.mctl button{height:38px;min-width:38px;padding:0 9px;font-size:13px}
  .drawer{top:auto;width:100%;max-height:85%;border-radius:18px 18px 0 0;transform:translateY(102%)}
@@ -444,7 +445,7 @@ function selectTile(di){
   if(narrow())openDrawer(state.stage,di);else $("detail").innerHTML=detailHTML(state.stage,di);
 }
 const compactMap=()=>matchMedia("(max-width:1200px)").matches;
-const roleBox=(d,si)=>`<div class="box" data-si="${si}">${d.r.length?d.r.map(r=>`<span class="rc">${hl(r.t,state.q)}</span>`).join(""):'<span class="rc no">No sub-roles listed</span>'}</div>`;
+const roleBox=(d,si)=>d.r.length?`<div class="box" data-si="${si}">${d.r.map(r=>`<span class="rc">${hl(r.t,state.q)}</span>`).join("")}</div>`:"";
 const stageHead=(st,i)=>`<button class="mhead" type="button" data-i="${i}" aria-label="Walk stage ${i+1}: ${esc(st.name)}"><span class="c">${i+1}</span><span><b>${esc(st.name)}</b><small>${plural(st.depts.length,"department")}</small></span></button>`;
 function renderMap(){
   if(compactMap()){
