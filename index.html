@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Journey</title>
+<meta name="claude:search" content="An interactive map of a hospital customer journey in six stages, from entrance to ward or exit. Step through the stages and tap a department to see its roles, search for any role, or open the full map and click a department to see its details in a side panel. Clean teal, sky blue and green hospital colours with a heartbeat-line loading screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool, calm and clear like a hospital help desk
+   IDEA the patient route through a hospital, told as numbered stops on one line
+   PICTURE a six-stop stepper with a green marker, then the stop's departments
+   COLOUR white ground, Medihelp teal #0087ae, deep teal #004d5d, sky #00bae7, green #8cc867
+   TYPE Segoe UI (Open Sans fallback), as on the Medihelp site
+   LAYOUT title, tabs and search on top, stepper full width, departments below; map opens details in a right panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06242c);--ink:light-dark(#0a1f26,#e4f1f4);--soft:light-dark(#4f6670,#9dbac3);--line:light-dark(#dbe7ec,#1c414b);--panel:light-dark(#f2f8fa,#0a2f38);--teal:light-dark(#0087ae,#2bb5dc);--deep:light-dark(#004d5d,#bfe9f5);--tealBtn:#0087ae;--sky:#00bae7;--green:#8cc867;--greenInk:#2f5d17;--mint:#d6f0dd;--lav:#e7defa;--peach:#ffdfc4;--chip:#14202b;--mark:light-dark(#fff1a6,#6b5d00)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI","Open Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);transition:opacity .45s ease,visibility .45s}
+#loader.done{opacity:0;visibility:hidden}
+.ld{width:min(340px,80vw);text-align:center}
+.ld svg{width:100%;height:auto;display:block}
+.ld .ecg{fill:none;stroke:var(--teal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.3s ease-in-out infinite}
+.ld .dot{fill:var(--green)}
+@keyframes draw{0%{stroke-dashoffset:420}60%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
+.ld h2{font-size:24px;color:var(--deep);margin:14px 0 4px}
+.ld p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tealBtn),var(--sky));border-radius:6px;transition:width .35s ease}
+
+header{border-top:6px solid var(--tealBtn);padding-block:26px 6px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;color:var(--deep);text-wrap:balance}
+.lede{max-width:72ch;color:var(--soft);margin:0 0 14px}
+.figs{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.figs li{background:var(--panel);border-radius:12px;padding:8px 14px;display:flex;align-items:baseline;gap:8px}
+.figs b{font-size:22px;color:var(--teal)}
+.figs span{color:var(--soft);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:18px}
+.tabs{display:inline-flex;gap:4px;border-radius:12px;padding:4px;background:var(--panel)}
+.tabs button{border:0;background:none;color:var(--ink);font-weight:600;padding:9px 18px;border-radius:9px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--tealBtn);color:#fff}
+.search{position:relative;flex:1 1 280px;max-width:420px}
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 44px 11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px}
+.search input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 30%,transparent)}
+.search .x{position:absolute;right:4px;top:4px;width:38px;height:38px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:22px;cursor:pointer;display:none}
+.search.on .x{display:block}
+
+.steps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;margin:0;padding:6px 0 18px}
+.steps::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:28px;height:4px;border-radius:4px;background:var(--line)}
+.steps .fill{position:absolute;left:calc(100%/12);top:28px;height:4px;border-radius:4px;background:var(--tealBtn);transition:width .4s ease}
+.sp{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--ink);cursor:pointer;padding:0 4px;width:100%}
+.sp .c{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--bg);border:3px solid var(--line);color:var(--soft);transition:transform .2s,background .2s}
+.sp .t{font-size:14px;font-weight:600;line-height:1.25;text-align:center}
+.sp:hover .c{border-color:var(--teal);color:var(--teal)}
+.sp.past .c{background:var(--tealBtn);border-color:var(--tealBtn);color:#fff}
+.sp[aria-current=step] .c{background:var(--green);border-color:var(--green);color:var(--greenInk);transform:scale(1.12)}
+.sp .hit{position:absolute;top:-6px;left:calc(50% + 14px);background:var(--sky);color:#00313d;font-size:12px;font-weight:700;border-radius:999px;padding:0 7px;display:none}
+.sp.has .hit{display:block}
+.sp.dim{opacity:.4}
+
+.panel{background:var(--panel);padding-block:24px 34px;min-height:320px}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-bottom:6px}
+.phead h2{font-size:28px;line-height:1.15;margin:0;color:var(--deep)}
+.phead .of{display:block;font-size:14px;font-weight:600;color:var(--teal);margin-bottom:2px}
+.hint{margin:0 0 16px;color:var(--soft);font-size:15px}
+.nav{display:flex;gap:8px}
+.btn{font-weight:600;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--teal);color:var(--teal)}
+.btn.pri{background:var(--tealBtn);border-color:var(--tealBtn);color:#fff}
+.btn.pri:hover{background:#006f8f;color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+
+.acc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;align-items:start}
+.dept{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.dept.open{border-color:var(--teal);box-shadow:0 6px 18px -10px rgba(0,77,93,.45)}
+.dept.flash{animation:flash 1.3s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--green)}100%{box-shadow:0 0 0 0 transparent}}
+.dh{width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--ink);text-align:left;padding:12px 14px;min-height:56px;cursor:pointer}
+.dh .ic{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--sky) 16%,transparent);color:var(--teal)}
+.dh .nm{font-weight:700;font-size:15px;color:var(--deep)}
+.dh .k{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.dh .ch{margin-left:auto;flex:none;color:var(--soft);transition:transform .25s}
+.dept.open .ch{transform:rotate(180deg);color:var(--teal)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.dept.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.roles{list-style:none;margin:0;padding:0 14px 14px;display:flex;flex-wrap:wrap;gap:6px}
+.role{border-radius:999px;padding:5px 12px;color:var(--chip);font-size:14px}
+.mint{background:var(--mint)}.lav{background:var(--lav)}.peach{background:var(--peach);font-weight:700}
+.none{color:var(--soft);font-size:14px;margin:0;padding:0 14px 14px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:22px 0 0;font-size:14px;color:var(--soft);padding:0;list-style:none}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+
+.results{display:grid;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.results button{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.results button:hover{border-color:var(--teal)}
+.results .w{color:var(--soft);font-size:14px}
+.empty{color:var(--soft);padding:16px 0}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:14px}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.col h3{margin:0 0 4px;display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.2;color:var(--deep)}
+.col h3 .c{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tealBtn);color:#fff;font-size:15px}
+.col .sub{font-size:13px;color:var(--soft);margin:-4px 0 4px 42px}
+.chip{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--deep);border-radius:10px;padding:8px 10px;min-height:44px;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-expanded=true]{background:var(--tealBtn);border-color:var(--tealBtn);color:#fff}
+.chip .n{margin-left:auto;font-weight:400;font-size:12px;opacity:.8;white-space:nowrap}
+.col .walk{margin-top:auto;border:0;background:none;color:var(--teal);font-weight:600;font-size:14px;padding:8px 0 0;text-align:left;cursor:pointer;min-height:36px}
+
+.scrim{position:fixed;inset:0;background:rgba(0,40,50,.35);z-index:20;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);z-index:21;box-shadow:-12px 0 30px -12px rgba(0,40,50,.4);transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column}
+body.dr .scrim{opacity:1;visibility:visible}
+body.dr .drawer{transform:none}
+.dtop{background:var(--tealBtn);color:#fff;padding:18px 18px 16px;display:flex;gap:10px;align-items:flex-start}
+.dtop .s{font-size:14px;opacity:.9;margin:0}
+.dtop h2{margin:2px 0 0;font-size:22px;line-height:1.2}
+.dtop .close{margin-left:auto;flex:none;width:44px;height:44px;border-radius:10px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px;cursor:pointer}
+.dbody{padding:18px;overflow:auto;flex:1}
+.dbody h3{font-size:15px;margin:0 0 10px;color:var(--soft);font-weight:600}
+.dbody .roles{padding:0;flex-direction:column;align-items:stretch}
+.dbody .role{border-radius:10px;padding:10px 14px;font-size:15px}
+.dfoot{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.dfoot .btn{flex:1;white-space:nowrap;padding-inline:10px}
+
+footer{padding-block:20px 36px;color:var(--soft);font-size:14px}
+footer a{color:var(--teal)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.sp .t{font-size:13px}.sp .c{width:40px;height:40px;font-size:16px}.steps::before,.steps .fill{top:24px}}
+@media(max-width:480px){.sp .t{display:none}}
+.nav.bottom{display:none;margin-top:18px}
+body.dr{overflow:hidden}
+.dfoot{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:600px){.phead h2{font-size:24px}.tabs{width:100%}.tabs button{flex:1}.search{max-width:none}.nav{width:100%}.nav .btn{flex:1}.nav.bottom{display:flex}
+ .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.figs li{flex-direction:column;gap:0;padding:8px 10px}.figs span{font-size:13px;line-height:1.3}
+ .drawer{top:auto;width:100%;max-height:85vh;border-radius:18px 18px 0 0;transform:translateY(102%)}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}.ld .ecg{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld">
+    <svg viewBox="0 0 340 90" aria-hidden="true"><path class="ecg" d="M4 50h70l12-22 14 44 16-62 14 52 10-12h60l10-14 10 28 10-14h106"/><circle class="dot" cx="326" cy="50" r="7"/></svg>
+    <h2>Customer Journey</h2>
+    <p id="ldText">Preparing the route…</p>
+    <div class="prog"><i id="ldBar"></i></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <h1>Customer Journey</h1>
+    <p class="lede">Six stages from entrance to ward / exit. Each team and its indented sub-roles share a pastel colour (mint and lavender alternate to separate teams). Peach marks the services shown in orange in the original list.</p>
+    <ul class="figs" id="figs"></ul>
+  </div>
+</header>
+
+<div class="wrap bar">
+  <div class="tabs" role="tablist" aria-label="View">
+    <button role="tab" id="tabWalk" aria-selected="true" type="button">Walk the journey</button>
+    <button role="tab" id="tabMap" aria-selected="false" type="button">Full map</button>
+  </div>
+  <div class="search" id="searchBox">
+    <label class="sr" for="q">Search departments and roles</label>
+    <input id="q" type="search" placeholder="Search a role or department" autocomplete="off">
+    <button class="x" id="clearQ" type="button" aria-label="Clear search">&times;</button>
+  </div>
+</div>
+
+<main>
+  <section id="walk">
+    <div class="wrap"><ol class="steps" id="steps"></ol></div>
+    <div class="panel"><div class="wrap" id="stagePanel" aria-live="polite"></div></div>
+  </section>
+  <section id="mapView" hidden>
+    <div class="panel"><div class="wrap">
+      <p class="hint">Tap any department to see its roles.</p>
+      <div class="cols" id="cols"></div>
+      <ul class="legend" id="legend2"></ul>
+    </div></div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="dtop"><div><p class="s" id="dStage"></p><h2 id="dTitle"></h2></div><button class="close" id="dClose" type="button" aria-label="Close">&times;</button></div>
+  <div class="dbody" id="dBody"></div>
+  <div class="dfoot"><button class="btn" id="dPrev" type="button">&larr; Previous</button><button class="btn" id="dNext" type="button">Next &rarr;</button><button class="btn pri" id="dWalk" type="button">View stage</button></div>
+</aside>
+
+<footer class="wrap">
+  Interactive view of the Customer Journey whiteboard. Use the arrow keys to move between stages.
+  <a href="https://claude.ai/artifact/3kN8342jZC5BLexShdrivb">Open the original board</a>
+</footer>
+
+<script>
+{
+const R=(t,tone)=>({t,tone});
+const STAGES=[
+ {name:"Entrance",depts:[{n:"CAR PARK",r:[R("Security officer","mint")]}]},
+ {name:"Inquiry and Appointment",depts:[
+  {n:"FRONT OFFICE",r:[R("Security","mint"),R("Attendant","mint"),R("Receptionist / Cashiers","mint")]},
+  {n:"CALL CENTRE",r:[R("Associates","lav"),R("Management","lav")]}]},
+ {name:"Visit",depts:[
+  {n:"OPD NURSING",r:[R("Nursing support","mint"),R("Staff nurse","mint"),R("Senior / In-charge Nurse","mint"),R("Nursing supervision","mint")]},
+  {n:"OPD DOCTORS",r:[]},
+  {n:"ETU NURSING",r:[R("Nursing support","mint"),R("Staff nurse","mint"),R("Senior / In-charge Nurse","mint"),R("Nursing supervision","mint")]},
+  {n:"ETU DOCTORS",r:[]},
+  {n:"CHANNELLING ASSISTANTS",r:[R("Channelling assistant","mint"),R("Channelling in charge","mint")]},
+  {n:"CHANNELLING DOCTORS",r:[]},
+  {n:"DENTAL",r:[]},
+  {n:"OPTOMETRIC",r:[]},
+  {n:"PHYSIOTHERAPY",r:[R("Physiotherapist","mint"),R("Sport therapists","mint")]}]},
+ {name:"Tests",depts:[
+  {n:"PHLEBOTOMY",r:[R("Phlebotomists","mint")]},
+  {n:"LABORATORY",r:[R("Medical lab technicians (MLTs)","lav"),R("Management","lav")]},
+  {n:"RADIOLOGY",r:[R("Radiologist","mint"),R("Radiographer","mint")]}]},
+ {name:"Meds",depts:[{n:"PHARMACY",r:[R("Pharmacist","mint"),R("Pharmacy assistant","mint"),R("Cashier","mint")]}]},
+ {name:"Ward / Exit",depts:[
+  {n:"PATIENT REGISTRATION UNIT",r:[R("Receptionist / Cashier","mint")]},
+  {n:"IN-PATIENT CARE / WARD",r:[R("In-patient nursing","lav"),R("In-patient doctors","lav"),R("Kitchen","peach"),R("Laundry","peach"),R("Housekeeping","peach")]}]}
+];
+const ALL=STAGES.flatMap((s,si)=>s.depts.map((d,di)=>({si,di,d})));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hl=(s,q)=>{if(!q)return esc(s);const i=s.toLowerCase().indexOf(q);return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))};
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+const roleCount=st=>st.depts.reduce((a,d)=>a+d.r.length,0);
+const $=id=>document.getElementById(id);
+const state={stage:0,view:"walk",q:"",open:null,drawer:null};
+const steps=$("steps"),panel=$("stagePanel"),q=$("q");
+const ICON='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4z" fill="currentColor"/></svg>';
+const CHEV='<svg class="ch" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const LEGEND='<li><i style="background:var(--mint)"></i>Sub-role (mint)</li><li><i style="background:var(--lav)"></i>Sub-role (lavender, next team)</li><li><i style="background:var(--peach)"></i>Service</li>';
+const rolesHTML=(d,q)=>d.r.length?`<ul class="roles">${d.r.map(r=>`<li class="role ${r.tone}">${hl(r.t,q)}</li>`).join("")}</ul>`:'<p class="none">No sub-roles listed on the board</p>';
+
+const totalR=STAGES.reduce((a,s)=>a+roleCount(s),0);
+$("figs").innerHTML=[[STAGES.length,"stages"],[ALL.length,"departments"],[totalR,"roles and services"]].map(([n,l])=>`<li><b>${n}</b><span>${l}</span></li>`).join("");
+steps.innerHTML='<span class="fill" id="fill"></span>'+STAGES.map((s,i)=>`<li><button class="sp" type="button" data-i="${i}" aria-label="Stage ${i+1}: ${esc(s.name)}"><span class="hit"></span><span class="c">${i+1}</span><span class="t">${esc(s.name)}</span></button></li>`).join("");
+const sps=[...steps.querySelectorAll(".sp")];
+$("legend2").innerHTML=LEGEND;
+
+function matches(){
+  const out=[];if(!state.q)return out;
+  ALL.forEach(({si,di,d})=>{
+    if(d.n.toLowerCase().includes(state.q))out.push({si,di,label:d.n,kind:"Department"});
+    d.r.forEach(r=>{if(r.t.toLowerCase().includes(state.q))out.push({si,di,label:r.t,kind:"Role"})});
+  });return out;
+}
+function renderSteps(){
+  const res=matches(),per=STAGES.map((_,i)=>res.filter(m=>m.si===i).length);
+  sps.forEach((b,i)=>{
+    b.removeAttribute("aria-current");if(i===state.stage)b.setAttribute("aria-current","step");
+    b.classList.toggle("past",i<state.stage);
+    b.querySelector(".hit").textContent=per[i];b.classList.toggle("has",!!state.q&&per[i]>0);b.classList.toggle("dim",!!state.q&&per[i]===0);
+  });
+  $("fill").style.width=`calc((100% - 100%/6) * ${state.stage/(STAGES.length-1)})`;
+}
+function renderPanel(){
+  if(state.q){
+    const res=matches();
+    panel.innerHTML=`<div class="phead"><div><h2>${res.length===1?"1 match":res.length+" matches"}</h2></div></div><p class="hint">for “${esc(state.q)}”. Pick one to jump to it.</p>`+
+      (res.length?`<ul class="results">${res.map(m=>`<li><button type="button" data-si="${m.si}" data-di="${m.di}"><b>${hl(m.label,state.q)}</b><span class="w">${m.kind} · Stage ${m.si+1}, ${esc(STAGES[m.si].name)}${m.kind==="Role"?" · "+esc(STAGES[m.si].depts[m.di].n):""}</span></button></li>`).join("")}</ul>`
+       :`<p class="empty">Nothing on the board matches that. Try “nurse”, “cashier” or “lab”.</p>`);
+    return;
+  }
+  const i=state.stage,s=STAGES[i];
+  panel.innerHTML=`<div class="phead"><div><span class="of">Stage ${i+1} of ${STAGES.length}</span><h2>${esc(s.name)}</h2></div>
+   <div class="nav"><button class="btn" type="button" id="prev" ${i===0?"disabled":""}>&larr; Previous</button><button class="btn pri" type="button" id="next" ${i===STAGES.length-1?"disabled":""}>Next stage &rarr;</button></div></div>
+   <p class="hint">${plural(s.depts.length,"department")}, ${plural(roleCount(s),"role")}. Tap a department to see who works there.</p>
+   <div class="acc">${s.depts.map((d,di)=>{const k=i+"-"+di,o=state.open===k;return `<article class="dept${o?" open":""}" id="d${k}"><button class="dh" type="button" aria-expanded="${o}" data-k="${k}"><span class="ic">${ICON}</span><span><span class="nm">${esc(d.n)}</span><span class="k">${d.r.length?plural(d.r.length,"role"):"No sub-roles"}</span></span>${CHEV}</button><div class="body"><div>${rolesHTML(d,"")}</div></div></article>`}).join("")}</div>
+   <div class="nav bottom"><button class="btn" type="button" id="prev2" ${i===0?"disabled":""}>&larr; Previous</button><button class="btn pri" type="button" id="next2" ${i===STAGES.length-1?"disabled":""}>Next stage &rarr;</button></div>
+   <ul class="legend">${LEGEND}</ul>`;
+}
+function renderMap(){
+  const qq=state.q;
+  $("cols").innerHTML=STAGES.map((s,i)=>`<div class="col"><h3><span class="c">${i+1}</span>${esc(s.name)}</h3><p class="sub">${plural(s.depts.length,"department")}</p>${s.depts.map((d,di)=>`<button class="chip" type="button" data-si="${i}" data-di="${di}" aria-expanded="${state.drawer===i+"-"+di}">${hl(d.n,qq)}<span class="n">${d.r.length||"–"}</span></button>`).join("")}<button class="walk" type="button" data-i="${i}">Walk this stage &rarr;</button></div>`).join("");
+}
+function render(){
+  $("walk").hidden=state.view!=="walk";$("mapView").hidden=state.view!=="map";
+  $("tabWalk").setAttribute("aria-selected",state.view==="walk");$("tabMap").setAttribute("aria-selected",state.view==="map");
+  if(state.view==="walk"){renderSteps();renderPanel()}else renderMap();
+}
+function setHash(){const h=state.view==="map"?"#map":"#stage-"+(state.stage+1);if(location.hash!==h)history.replaceState(null,"",h)}
+function go(i){state.stage=Math.max(0,Math.min(STAGES.length-1,i));state.open=null;state.view="walk";setHash();render()}
+function clearSearch(){q.value="";state.q="";$("searchBox").classList.remove("on")}
+function toggle(k){
+  state.open=state.open===k?null:k;
+  panel.querySelectorAll(".dept").forEach(el=>{const o=el.id==="d"+state.open;el.classList.toggle("open",o);el.querySelector(".dh").setAttribute("aria-expanded",o)});
+}
+function focusDept(si,di){
+  go(si);state.open=si+"-"+di;renderPanel();
+  const card=$("d"+si+"-"+di);if(card){card.classList.add("flash");card.scrollIntoView({block:"center",behavior:"smooth"});card.querySelector(".dh").focus({preventScroll:true})}
+}
+
+let lastFocus=null;
+function openDrawer(si,di){
+  const d=STAGES[si].depts[di];state.drawer=si+"-"+di;
+  $("dStage").textContent="Stage "+(si+1)+" · "+STAGES[si].name;
+  $("dTitle").textContent=d.n;
+  $("dBody").innerHTML=`<h3>${d.r.length?plural(d.r.length,"role")+" in this department":"Roles"}</h3>${rolesHTML(d,state.q)}<ul class="legend">${LEGEND}</ul>`;
+  const idx=ALL.findIndex(a=>a.si===si&&a.di===di);
+  $("dPrev").disabled=idx===0;$("dNext").disabled=idx===ALL.length-1;
+  if(!document.body.classList.contains("dr")){lastFocus=document.activeElement;document.body.classList.add("dr");$("drawer").setAttribute("aria-hidden","false");setTimeout(()=>$("dClose").focus(),50)}
+  document.querySelectorAll("#cols .chip").forEach(c=>c.setAttribute("aria-expanded",c.dataset.si+"-"+c.dataset.di===state.drawer));
+}
+function closeDrawer(){
+  if(!document.body.classList.contains("dr"))return;
+  document.body.classList.remove("dr");$("drawer").setAttribute("aria-hidden","true");state.drawer=null;
+  document.querySelectorAll("#cols .chip").forEach(c=>c.setAttribute("aria-expanded","false"));
+  if(lastFocus&&document.contains(lastFocus))lastFocus.focus();
+}
+function stepDrawer(n){const [si,di]=state.drawer.split("-").map(Number),idx=ALL.findIndex(a=>a.si===si&&a.di===di),a=ALL[idx+n];if(a)openDrawer(a.si,a.di)}
+
+steps.addEventListener("click",e=>{const b=e.target.closest(".sp");if(b){clearSearch();go(+b.dataset.i)}});
+panel.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.id==="prev")go(state.stage-1);
+  else if(t.id==="next")go(state.stage+1);
+  else if(t.id==="prev2"||t.id==="next2"){go(state.stage+(t.id==="next2"?1:-1));steps.scrollIntoView({block:"start",behavior:"smooth"})}
+  else if(t.dataset.k)toggle(t.dataset.k);
+  else if(t.dataset.si){const si=+t.dataset.si,di=+t.dataset.di;clearSearch();focusDept(si,di)}
+});
+$("cols").addEventListener("click",e=>{
+  const c=e.target.closest(".chip");if(c){openDrawer(+c.dataset.si,+c.dataset.di);return}
+  const w=e.target.closest(".walk");if(w)go(+w.dataset.i);
+});
+$("dClose").onclick=closeDrawer;$("scrim").onclick=closeDrawer;
+$("dPrev").onclick=()=>stepDrawer(-1);$("dNext").onclick=()=>stepDrawer(1);
+$("dWalk").onclick=()=>{const [si,di]=state.drawer.split("-").map(Number);closeDrawer();clearSearch();focusDept(si,di)};
+$("tabWalk").onclick=()=>{state.view="walk";setHash();render()};
+$("tabMap").onclick=()=>{state.view="map";setHash();render()};
+q.addEventListener("input",()=>{state.q=q.value.trim().toLowerCase();$("searchBox").classList.toggle("on",!!q.value);render()});
+$("clearQ").onclick=()=>{clearSearch();render();q.focus()};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeDrawer();return}
+  if(document.body.classList.contains("dr")){if(e.key==="ArrowRight")stepDrawer(1);else if(e.key==="ArrowLeft")stepDrawer(-1);return}
+  if(state.view!=="walk"||state.q||e.altKey||e.ctrlKey||e.metaKey)return;
+  const tag=(e.target.tagName||"").toLowerCase();if(tag==="input"||tag==="textarea")return;
+  if(e.key==="ArrowRight"){e.preventDefault();go(state.stage+1)}
+  else if(e.key==="ArrowLeft"){e.preventDefault();go(state.stage-1)}
+});
+function fromHash(){
+  const h=location.hash.slice(1),m=/^stage-([1-6])$/.exec(h);
+  if(h==="map")state.view="map";else{state.view="walk";if(m)state.stage=+m[1]-1}
+  render();
+}
+window.addEventListener("hashchange",fromHash);
+fromHash();
+
+const bar=$("ldBar"),txt=$("ldText"),t0=performance.now();let shut=false;
+bar.style.width="35%";
+const hide=()=>{if(shut)return;shut=true;bar.style.width="100%";txt.textContent="Ready";setTimeout(()=>{$("loader").classList.add("done");$("loader").setAttribute("aria-hidden","true")},250)};
+const after=()=>{bar.style.width="75%";txt.textContent="Placing the departments…";setTimeout(hide,Math.max(0,1100-(performance.now()-t0)))};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(after,after);
+setTimeout(hide,2600);
+}
+</script>
+</body>
+</html>
