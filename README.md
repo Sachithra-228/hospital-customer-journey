@@ -4,10 +4,13 @@ An interactive, single-page map of a hospital customer journey: six stages from 
 
 ## What you can do
 
+The whole app fits one screen: the page itself never scrolls.
+
 - **Loading screen**: a short heartbeat-line animation while the page gets ready.
-- **Walk the journey**: click a numbered stage (or use the left/right arrow keys). The panel lists that stage's departments; tap one to see its roles.
+- **Walk the journey**: click a numbered stage (or use the left/right arrow keys). Each stage has its own illustration (car park, reception, consultation room, lab, pharmacy, ward) and its departments as tiles with icons; tap a tile to see its roles. On phones the roles open in a bottom sheet.
 - **Search**: type a role or department (for example "nurse", "cashier", "lab"). Matching stages light up with a count, and each result jumps straight to its department.
-- **Full map**: all six stages at once, departments closed. Click a department and its roles open in a panel on the right, with Previous / Next to move through every department.
+- **Full map**: all six stages side by side with their pictures, departments closed. Click a department and its roles open in a panel on the right, with Previous / Next to move through every department.
+- **About**: the "i" button holds the board's description, the totals and the colour key.
 - **Shareable links**: `#stage-1` … `#stage-6` and `#map` open a specific view.
 
 ## The six stages
