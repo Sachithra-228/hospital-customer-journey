@@ -4,12 +4,12 @@ An interactive, single-page map of a hospital customer journey: six stages from 
 
 ## What you can do
 
-The whole app fits one screen: the page itself never scrolls.
+The app fills one screen: the page itself never scrolls (the full map scrolls inside its own area).
 
 - **Loading screen**: a short heartbeat-line animation while the page gets ready.
 - **Walk the journey**: click a numbered stage (or use the left/right arrow keys). Under the stage line is a picture of that stage (car park, reception, consultation room, lab, pharmacy, ward), then its departments as tiles with icons; tap a tile to see its roles. On phones the roles open in a bottom sheet.
 - **Search**: type a role or department (for example "nurse", "cashier", "lab"). Matching stages light up with a count, and each result jumps straight to its department.
-- **Full map**: a swimlane diagram. The six stages are the columns and every department has its own lane, with its roles shown in a box under its stage. Arrows show the flow from one stage to the next. Nothing needs a click, and it scales to fit one screen (on phones it scrolls inside the map, with the department names pinned on the left). Click a stage heading to walk that stage.
+- **Full map**: a swimlane diagram. The six stages are the columns and every department has its own lane, with its roles shown in a box under its stage. No grid lines or arrows, nothing needs a click, and the text stays full size: the map scrolls inside its own area, with the stage headings pinned at the top and the department names pinned on the left. Click a stage heading to walk that stage.
 - **Journey map**: a mind map that branches left to right: Customer Journey → stages → departments → roles (for example Entrance → Car Park → Security officer). Everything is open from the start. Click any node, or its round badge, to collapse it (the badge shows `+N` hidden items) or open it again. Use **Expand all** / **Collapse all**, drag to move around, use `−` / `+` (or Ctrl + scroll) to zoom, and **Fit** to see the whole map. Search highlights matching nodes.
 - **About**: the "i" button holds the board's description and the totals.
 - **Shareable links**: `#stage-1` … `#stage-6`, `#map` and `#journey` open a specific view.

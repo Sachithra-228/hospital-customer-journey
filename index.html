@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Customer Journey</title>
-<meta name="claude:search" content="An interactive one-screen map of a hospital customer journey in six stages, from entrance to ward or exit. Each stage has its own illustration; tap a department to see its roles, search for any role, see every stage as a swimlane diagram with a lane per department and flow arrows, or explore an expandable mind map. Clean teal, sky blue and green hospital colours with a heartbeat-line loading screen.">
+<meta name="claude:search" content="An interactive one-screen map of a hospital customer journey in six stages, from entrance to ward or exit. Each stage has its own illustration; tap a department to see its roles, search for any role, see every stage as a swimlane diagram with a lane per department, or explore an expandable mind map. Clean teal, sky blue and green hospital colours with a heartbeat-line loading screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -115,25 +115,22 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 
 .map{flex:1;min-height:0;overflow:auto;padding:12px var(--gut) 14px;background:#fff}
 .map[hidden]{display:none}
-.sw{position:relative;display:grid;grid-template-columns:190px repeat(6,minmax(0,1fr));min-width:1380px;outline:1.5px solid #9dbac3;outline-offset:-1px;border-radius:12px;overflow:clip;background:#fff;transform-origin:0 0}
-.sw>.c{border-top:1px solid var(--line);border-left:1.5px dashed #b6d0d8;padding:4px 22px;display:flex;align-items:center;min-height:40px;min-width:0}
+.sw{position:relative;display:grid;grid-template-columns:220px repeat(6,minmax(0,1fr));min-width:1500px;outline:1.5px solid #9dbac3;outline-offset:-1px;border-radius:12px;overflow:clip;background:#fff;transform-origin:0 0}
+.sw>.c{padding:6px 12px;display:flex;align-items:center;min-height:50px;min-width:0}
 .sw>.c.alt{background:#f7fbfc}
-.sw>.c.first{border-top:2px solid #9dbac3}
-.sw>.lane{border-left:0;background:var(--panel);gap:9px;padding:6px 10px 6px 12px;font-weight:700;color:var(--deep);font-size:12.5px;line-height:1.2;text-transform:uppercase;letter-spacing:.01em;position:sticky;left:0;z-index:3;box-shadow:1px 0 0 var(--line)}
+.sw>.lane{border-left:0;background:var(--panel);gap:9px;padding:6px 10px 6px 12px;font-weight:700;color:var(--deep);font-size:13.5px;line-height:1.2;text-transform:uppercase;letter-spacing:.01em;position:sticky;left:0;z-index:3}
 .sw>.lane.alt{background:#e8f3f7}
-.lane .di{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--tealBtn);color:#fff}
-.sw>.ph{border-top:0;padding:0;position:sticky;top:0;z-index:4}
-.sw>.corner{border-top:0;border-left:0;background:var(--deep);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;position:sticky;top:0;left:0;z-index:5;padding:0 12px}
-.mhead{border:0;background:var(--tealBtn);color:#fff;padding:10px 12px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;width:100%;height:100%;min-height:54px;transition:background .15s}
+.lane .di{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--tealBtn);color:#fff}
+.sw>.ph{padding:0;position:sticky;top:0;z-index:4}
+.sw>.corner{background:var(--deep);color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;position:sticky;top:0;left:0;z-index:5;padding:0 12px}
+.mhead{border:0;background:var(--tealBtn);color:#fff;padding:10px 12px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;width:100%;height:100%;min-height:66px;transition:background .15s}
 .mhead:hover{background:#006f8f}
 .mhead .c{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--greenInk);font-size:15px;font-weight:700}
-.mhead b{display:block;font-size:clamp(15px,1.15vw,18px);line-height:1.15}
-.mhead small{display:block;font-size:12.5px;opacity:.88}
-.box{position:relative;z-index:2;width:100%;background:#fff;border:1.5px solid var(--deep);border-radius:8px;padding:5px;display:flex;flex-wrap:wrap;gap:4px;box-shadow:0 4px 10px -8px rgba(0,40,50,.6)}
-.rc{background:var(--mint);color:var(--chip);border-radius:999px;padding:3px 9px;font-size:12px;line-height:1.25}
+.mhead b{display:block;font-size:clamp(16px,1.2vw,19px);line-height:1.15}
+.mhead small{display:block;font-size:13px;opacity:.88}
+.box{position:relative;z-index:2;width:100%;background:#fff;border:1.5px solid var(--deep);border-radius:10px;padding:7px;display:flex;flex-wrap:wrap;gap:5px;box-shadow:0 4px 10px -8px rgba(0,40,50,.6)}
+.rc{background:var(--mint);color:var(--chip);border-radius:999px;padding:4px 11px;font-size:14px;line-height:1.25}
 .rc.no{background:none;color:var(--soft);font-style:italic;padding-inline:4px}
-.sw .wires{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
-.wires path{fill:none;stroke:var(--deep);stroke-width:1.6}
 
 .mind{flex:1;min-height:0;position:relative;overflow:hidden;background:#f6fafc radial-gradient(#cfe2e9 1.2px,transparent 1.3px) 0 0/22px 22px;cursor:grab;touch-action:none;user-select:none}
 .mind[hidden]{display:none}
@@ -219,8 +216,8 @@ body.ab .about{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  .tile{padding:6px 8px;gap:8px;min-height:44px}.tile .ic{width:28px;height:28px}.tile .tn{font-size:12.5px}
  .map{padding:8px}
- .sw{grid-template-columns:140px repeat(6,minmax(0,1fr));min-width:1320px}.sw>.c{padding:5px 14px}
- .sw>.lane{font-size:11.5px;padding-left:8px;gap:7px}.lane .di{width:24px;height:24px}
+ .sw{grid-template-columns:150px repeat(6,minmax(0,1fr));min-width:1400px}.sw>.c{padding:5px 8px}
+ .sw>.lane{font-size:12px;padding-left:8px;gap:7px}.lane .di{width:26px;height:26px}
  .tabs button{padding:6px 4px;font-size:13px;white-space:nowrap}
  .mctl{left:10px;right:10px;bottom:10px;justify-content:center;gap:4px;padding:5px}.mctl button{height:38px;min-width:38px;padding:0 9px;font-size:13px}
  .drawer{top:auto;width:100%;max-height:85%;border-radius:18px 18px 0 0;transform:translateY(102%)}
@@ -443,35 +440,11 @@ function selectTile(di){
 function renderMap(){
   let rows=`<div class="c corner">Department</div>`+STAGES.map((st,i)=>`<div class="c ph" style="grid-column:${i+2}"><button class="mhead" type="button" data-i="${i}" aria-label="Walk stage ${i+1}: ${esc(st.name)}"><span class="c">${i+1}</span><span><b>${esc(st.name)}</b><small>${plural(st.depts.length,"department")}</small></span></button></div>`).join("");
   STAGES.forEach((st,si)=>st.depts.forEach((d,di)=>{
-    const cls=(si%2?" alt":"")+(di===0?" first":"");
+    const cls=si%2?" alt":"";
     rows+=`<div class="c lane${cls}"><span class="di">${icon(d.i,16)}</span><span>${hl(d.n,state.q)}</span></div>`;
     for(let k=0;k<STAGES.length;k++)rows+=k===si?`<div class="c${cls}"><div class="box" data-si="${si}" aria-label="${esc(d.n)}, stage ${si+1}">${d.r.length?d.r.map(r=>`<span class="rc">${hl(r.t,state.q)}</span>`).join(""):'<span class="rc no">No sub-roles listed</span>'}</div></div>`:`<div class="c${cls}"></div>`;
   }));
-  $("mapView").innerHTML=`<div class="sw" id="sw">${rows}<svg class="wires" id="swWires" aria-hidden="true"></svg></div>`;
-  fitMap();
-}
-/* Fit the swimlane to the screen with CSS zoom, then draw the stage-to-stage arrows */
-function fitMap(){
-  const m=$("mapView"),sw=$("sw");if(!sw||m.hidden)return;
-  const cs=getComputedStyle(m),aw=m.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=m.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-  const min=narrow()?.7:.56,fits=z=>{sw.style.zoom=z;sw.style.width=(aw/z)+"px";return sw.offsetHeight*z<=ah};
-  let z=1;
-  if(!fits(1)){if(!fits(min))z=min;else{let lo=min,hi=1;for(let i=0;i<9;i++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid}z=lo}fits(z)}
-  drawWires();
-}
-function drawWires(){
-  const sw=$("sw"),svg=$("swWires");if(!sw)return;
-  const W=sw.scrollWidth,H=sw.scrollHeight;svg.setAttribute("width",W);svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  const boxes=[...sw.querySelectorAll(".box")].map(b=>({si:+b.dataset.si,x:b.offsetLeft,y:b.offsetTop+b.offsetHeight/2,w:b.offsetWidth,cell:b.parentElement}));
-  let d="";
-  for(let i=0;i<STAGES.length-1;i++){
-    const A=boxes.filter(b=>b.si===i),B=boxes.filter(b=>b.si===i+1);if(!A.length||!B.length)continue;
-    const tx=B[0].cell.offsetLeft,ys=[...A,...B].map(b=>b.y);
-    d+=`M${tx} ${Math.min(...ys)}V${Math.max(...ys)}`;
-    A.forEach(b=>{d+=`M${b.x+b.w} ${b.y}H${tx}`});
-    B.forEach(b=>{d+=`M${tx} ${b.y}H${b.x-1}M${b.x-8} ${b.y-5}L${b.x-1} ${b.y}L${b.x-8} ${b.y+5}`});
-  }
-  svg.innerHTML=`<path d="${d}"/>`;
+  $("mapView").innerHTML=`<div class="sw" id="sw">${rows}</div>`;
 }
 /* Journey map: a left-to-right mind map, root > stages > departments > roles */
 const MIND={id:"root",type:"root",kids:STAGES.map((s,si)=>({id:"s"+si,type:"stage",si,label:s.name,kids:s.depts.map((d,di)=>({id:`s${si}d${di}`,type:"dept",si,di,label:d.n,kids:d.r.map((r,ri)=>({id:`s${si}d${di}r${ri}`,type:"role",label:r.t,kids:[]}))}))}))};
@@ -619,8 +592,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="ArrowLeft"){e.preventDefault();go(state.stage-1)}
 });
 let wasNarrow=narrow();
-window.addEventListener("resize",()=>{const n=narrow();if(n!==wasNarrow){wasNarrow=n;if(!n&&state.view==="walk"&&document.body.classList.contains("dr"))closeDrawer();if(state.view==="walk")renderStage(false)}if(state.view==="map")fitMap()});
-if(document.fonts)document.fonts.ready.then(()=>{if(state.view==="map")fitMap()});
+window.addEventListener("resize",()=>{const n=narrow();if(n!==wasNarrow){wasNarrow=n;if(!n&&state.view==="walk"&&document.body.classList.contains("dr"))closeDrawer();if(state.view==="walk")renderStage(false)}});
 function fromHash(){
   const h=location.hash.slice(1),m=/^stage-([1-6])$/.exec(h);
   if(h==="map")state.view="map";else if(h==="journey")state.view="mind";else{state.view="walk";if(m)state.stage=+m[1]-1}
