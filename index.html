@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Customer Journey</title>
-<meta name="claude:search" content="An interactive one-screen map of a hospital customer journey in six stages, from entrance to ward or exit. Each stage has its own illustration; tap a department to see its roles, search for any role, or open the full map of every stage and click a department for details in a side panel. Clean teal, sky blue and green hospital colours with a heartbeat-line loading screen.">
+<meta name="claude:search" content="An interactive one-screen map of a hospital customer journey in six stages, from entrance to ward or exit. Each stage has its own illustration; tap a department to see its roles, search for any role, see every stage as a swimlane diagram with a lane per department and flow arrows, or explore an expandable mind map. Clean teal, sky blue and green hospital colours with a heartbeat-line loading screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -113,21 +113,27 @@ main{flex:1;min-height:0;display:flex}
 .none{color:var(--soft);font-size:15px;margin:0}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 
-.map{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:16px var(--gut);width:100%;max-width:1600px;margin:0 auto}
+.map{flex:1;min-height:0;overflow:auto;padding:12px var(--gut) 14px;background:#fff}
 .map[hidden]{display:none}
-.mcol{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-radius:16px;overflow:hidden}
-.mhead{border:0;background:var(--tealBtn);color:#fff;padding:14px 12px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;width:100%;min-height:76px;transition:background .15s}
+.sw{position:relative;display:grid;grid-template-columns:190px repeat(6,minmax(0,1fr));min-width:1380px;outline:1.5px solid #9dbac3;outline-offset:-1px;border-radius:12px;overflow:clip;background:#fff;transform-origin:0 0}
+.sw>.c{border-top:1px solid var(--line);border-left:1.5px dashed #b6d0d8;padding:4px 22px;display:flex;align-items:center;min-height:40px;min-width:0}
+.sw>.c.alt{background:#f7fbfc}
+.sw>.c.first{border-top:2px solid #9dbac3}
+.sw>.lane{border-left:0;background:var(--panel);gap:9px;padding:6px 10px 6px 12px;font-weight:700;color:var(--deep);font-size:12.5px;line-height:1.2;text-transform:uppercase;letter-spacing:.01em;position:sticky;left:0;z-index:3;box-shadow:1px 0 0 var(--line)}
+.sw>.lane.alt{background:#e8f3f7}
+.lane .di{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--tealBtn);color:#fff}
+.sw>.ph{border-top:0;padding:0;position:sticky;top:0;z-index:4}
+.sw>.corner{border-top:0;border-left:0;background:var(--deep);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;position:sticky;top:0;left:0;z-index:5;padding:0 12px}
+.mhead{border:0;background:var(--tealBtn);color:#fff;padding:10px 12px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;width:100%;height:100%;min-height:54px;transition:background .15s}
 .mhead:hover{background:#006f8f}
-.mhead .c{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--greenInk);font-size:16px;font-weight:700}
-.mhead b{display:block;font-size:clamp(16px,1.3vw,19px);line-height:1.2}
-.mhead small{display:block;font-size:13px;opacity:.85}
-.mlist{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
-.chip{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--deep);border-radius:10px;padding:6px 9px;min-height:42px;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;transition:border-color .15s,background .15s}
-.chip:hover{border-color:var(--teal)}
-.chip .di{flex:none;color:var(--teal)}
-.chip[aria-expanded=true]{background:var(--tealBtn);border-color:var(--tealBtn);color:#fff}
-.chip[aria-expanded=true] .di{color:#fff}
-.chip .n{margin-left:auto;font-weight:400;font-size:12px;opacity:.8;white-space:nowrap}
+.mhead .c{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--greenInk);font-size:15px;font-weight:700}
+.mhead b{display:block;font-size:clamp(15px,1.15vw,18px);line-height:1.15}
+.mhead small{display:block;font-size:12.5px;opacity:.88}
+.box{position:relative;z-index:2;width:100%;background:#fff;border:1.5px solid var(--deep);border-radius:8px;padding:5px;display:flex;flex-wrap:wrap;gap:4px;box-shadow:0 4px 10px -8px rgba(0,40,50,.6)}
+.rc{background:var(--mint);color:var(--chip);border-radius:999px;padding:3px 9px;font-size:12px;line-height:1.25}
+.rc.no{background:none;color:var(--soft);font-style:italic;padding-inline:4px}
+.sw .wires{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--deep);stroke-width:1.6}
 
 .mind{flex:1;min-height:0;position:relative;overflow:hidden;background:#f6fafc radial-gradient(#cfe2e9 1.2px,transparent 1.3px) 0 0/22px 22px;cursor:grab;touch-action:none;user-select:none}
 .mind[hidden]{display:none}
@@ -188,12 +194,6 @@ body.ab .about{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
 .about a{color:var(--teal)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-.mg{display:contents}
-@media(max-width:1100px){
- .map{grid-template-columns:repeat(3,minmax(0,1fr));overflow:auto;align-items:start}
- .mg{display:flex;flex-direction:column;gap:12px;min-height:0}
- .mcol{flex:none;overflow:visible}.mhead{border-radius:16px 16px 0 0;min-height:0;padding:10px 12px}.mlist{flex:none;overflow:visible;padding:8px;gap:4px}.chip{min-height:38px}
-}
 @media(max-width:899px){
  .sbody{grid-template-columns:minmax(0,1fr);gap:10px}
  .tiles{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
@@ -218,10 +218,9 @@ body.ab .about{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
  .detail{display:none}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  .tile{padding:6px 8px;gap:8px;min-height:44px}.tile .ic{width:28px;height:28px}.tile .tn{font-size:12.5px}
- .map{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:8px;padding:10px var(--gut)}
- .mg{gap:8px}.g1{grid-area:1/1}.g2{grid-area:2/1}.g3{grid-area:1/2/3/3}
- .mhead{min-height:0;padding:8px;gap:8px}.mhead .c{width:24px;height:24px;font-size:13px}.mhead b{font-size:14px}.mhead small{font-size:11.5px}
- .mlist{padding:6px;gap:4px}.chip{min-height:34px;padding:5px 8px;font-size:11.5px}.chip .di{display:none}
+ .map{padding:8px}
+ .sw{grid-template-columns:140px repeat(6,minmax(0,1fr));min-width:1320px}.sw>.c{padding:5px 14px}
+ .sw>.lane{font-size:11.5px;padding-left:8px;gap:7px}.lane .di{width:24px;height:24px}
  .tabs button{padding:6px 4px;font-size:13px;white-space:nowrap}
  .mctl{left:10px;right:10px;bottom:10px;justify-content:center;gap:4px;padding:5px}.mctl button{height:38px;min-width:38px;padding:0 9px;font-size:13px}
  .drawer{top:auto;width:100%;max-height:85%;border-radius:18px 18px 0 0;transform:translateY(102%)}
@@ -442,9 +441,37 @@ function selectTile(di){
   if(narrow())openDrawer(state.stage,di);else $("detail").innerHTML=detailHTML(state.stage,di);
 }
 function renderMap(){
-  const col=i=>{const s=STAGES[i];return `<div class="mcol"><button class="mhead" type="button" data-i="${i}" aria-label="Walk stage ${i+1}: ${esc(s.name)}"><span class="c">${i+1}</span><span><b>${esc(s.name)}</b><small>${plural(s.depts.length,"department")}</small></span></button>
-   <div class="mlist">${s.depts.map((d,di)=>`<button class="chip" type="button" data-si="${i}" data-di="${di}" aria-expanded="${state.drawer===i+"-"+di}">${icon(d.i,18)}<span>${hl(d.n,state.q)}</span><span class="n">${d.r.length||"–"}</span></button>`).join("")}</div></div>`};
-  $("mapView").innerHTML=[[0,1],[2],[3,4,5]].map((g,k)=>`<div class="mg g${k+1}">${g.map(col).join("")}</div>`).join("");
+  let rows=`<div class="c corner">Department</div>`+STAGES.map((st,i)=>`<div class="c ph" style="grid-column:${i+2}"><button class="mhead" type="button" data-i="${i}" aria-label="Walk stage ${i+1}: ${esc(st.name)}"><span class="c">${i+1}</span><span><b>${esc(st.name)}</b><small>${plural(st.depts.length,"department")}</small></span></button></div>`).join("");
+  STAGES.forEach((st,si)=>st.depts.forEach((d,di)=>{
+    const cls=(si%2?" alt":"")+(di===0?" first":"");
+    rows+=`<div class="c lane${cls}"><span class="di">${icon(d.i,16)}</span><span>${hl(d.n,state.q)}</span></div>`;
+    for(let k=0;k<STAGES.length;k++)rows+=k===si?`<div class="c${cls}"><div class="box" data-si="${si}" aria-label="${esc(d.n)}, stage ${si+1}">${d.r.length?d.r.map(r=>`<span class="rc">${hl(r.t,state.q)}</span>`).join(""):'<span class="rc no">No sub-roles listed</span>'}</div></div>`:`<div class="c${cls}"></div>`;
+  }));
+  $("mapView").innerHTML=`<div class="sw" id="sw">${rows}<svg class="wires" id="swWires" aria-hidden="true"></svg></div>`;
+  fitMap();
+}
+/* Fit the swimlane to the screen with CSS zoom, then draw the stage-to-stage arrows */
+function fitMap(){
+  const m=$("mapView"),sw=$("sw");if(!sw||m.hidden)return;
+  const cs=getComputedStyle(m),aw=m.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=m.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const min=narrow()?.7:.56,fits=z=>{sw.style.zoom=z;sw.style.width=(aw/z)+"px";return sw.offsetHeight*z<=ah};
+  let z=1;
+  if(!fits(1)){if(!fits(min))z=min;else{let lo=min,hi=1;for(let i=0;i<9;i++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid}z=lo}fits(z)}
+  drawWires();
+}
+function drawWires(){
+  const sw=$("sw"),svg=$("swWires");if(!sw)return;
+  const W=sw.scrollWidth,H=sw.scrollHeight;svg.setAttribute("width",W);svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const boxes=[...sw.querySelectorAll(".box")].map(b=>({si:+b.dataset.si,x:b.offsetLeft,y:b.offsetTop+b.offsetHeight/2,w:b.offsetWidth,cell:b.parentElement}));
+  let d="";
+  for(let i=0;i<STAGES.length-1;i++){
+    const A=boxes.filter(b=>b.si===i),B=boxes.filter(b=>b.si===i+1);if(!A.length||!B.length)continue;
+    const tx=B[0].cell.offsetLeft,ys=[...A,...B].map(b=>b.y);
+    d+=`M${tx} ${Math.min(...ys)}V${Math.max(...ys)}`;
+    A.forEach(b=>{d+=`M${b.x+b.w} ${b.y}H${tx}`});
+    B.forEach(b=>{d+=`M${tx} ${b.y}H${b.x-1}M${b.x-8} ${b.y-5}L${b.x-1} ${b.y}L${b.x-8} ${b.y+5}`});
+  }
+  svg.innerHTML=`<path d="${d}"/>`;
 }
 /* Journey map: a left-to-right mind map, root > stages > departments > roles */
 const MIND={id:"root",type:"root",kids:STAGES.map((s,si)=>({id:"s"+si,type:"stage",si,label:s.name,kids:s.depts.map((d,di)=>({id:`s${si}d${di}`,type:"dept",si,di,label:d.n,kids:d.r.map((r,ri)=>({id:`s${si}d${di}r${ri}`,type:"role",label:r.t,kids:[]}))}))}))};
@@ -566,7 +593,6 @@ $("stage").addEventListener("click",e=>{
   else if(t.classList.contains("tile"))selectTile(+t.dataset.di);
 });
 $("mapView").addEventListener("click",e=>{
-  const c=e.target.closest(".chip");if(c){openDrawer(+c.dataset.si,+c.dataset.di);return}
   const h=e.target.closest(".mhead");if(h)go(+h.dataset.i);
 });
 sres.addEventListener("click",e=>{const b=e.target.closest("button[data-si]");if(b)pick(+b.dataset.si,+b.dataset.di)});
@@ -593,7 +619,8 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="ArrowLeft"){e.preventDefault();go(state.stage-1)}
 });
 let wasNarrow=narrow();
-window.addEventListener("resize",()=>{const n=narrow();if(n!==wasNarrow){wasNarrow=n;if(!n&&state.view==="walk"&&document.body.classList.contains("dr"))closeDrawer();if(state.view==="walk")renderStage(false)}});
+window.addEventListener("resize",()=>{const n=narrow();if(n!==wasNarrow){wasNarrow=n;if(!n&&state.view==="walk"&&document.body.classList.contains("dr"))closeDrawer();if(state.view==="walk")renderStage(false)}if(state.view==="map")fitMap()});
+if(document.fonts)document.fonts.ready.then(()=>{if(state.view==="map")fitMap()});
 function fromHash(){
   const h=location.hash.slice(1),m=/^stage-([1-6])$/.exec(h);
   if(h==="map")state.view="map";else if(h==="journey")state.view="mind";else{state.view="walk";if(m)state.stage=+m[1]-1}
