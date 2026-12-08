@@ -129,6 +129,36 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .chip[aria-expanded=true] .di{color:#fff}
 .chip .n{margin-left:auto;font-weight:400;font-size:12px;opacity:.8;white-space:nowrap}
 
+.mind{flex:1;min-height:0;position:relative;overflow:hidden;background:#f6fafc radial-gradient(#cfe2e9 1.2px,transparent 1.3px) 0 0/22px 22px;cursor:grab;touch-action:none;user-select:none}
+.mind[hidden]{display:none}
+.mind.drag{cursor:grabbing}
+.world{position:absolute;left:0;top:0;transform-origin:0 0}
+.mw{position:absolute;left:0;top:0;overflow:visible}
+.mw path{fill:none;stroke-width:3;stroke-linecap:round;transition:opacity .3s}
+.mw path.off{opacity:0}
+.mn{position:absolute;left:0;top:0;transition:opacity .3s,box-shadow .2s}
+.mn.gone{opacity:0;pointer-events:none}
+.mn.can{cursor:pointer}
+.mn.m-root{width:280px;height:100px;border-radius:26px;background:linear-gradient(135deg,#0087ae,#004d5d);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 24px;box-shadow:0 14px 32px -14px rgba(0,77,93,.7)}
+.mn.m-root b{font-size:23px;line-height:1.15}
+.mn.m-root span{font-size:13px;opacity:.9;margin-top:4px;white-space:nowrap}
+.mn.m-stage{width:252px;height:66px;border-radius:999px;background:#fff;border:2px solid var(--tealBtn);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 8px 18px -12px rgba(0,77,93,.5)}
+.mn.m-stage .k{font-size:12px;font-weight:700;color:var(--teal);line-height:1.2}
+.mn.m-stage b{font-size:16px;color:var(--deep);line-height:1.2;white-space:nowrap}
+.mn.m-stage .s{font-size:12px;color:var(--soft);line-height:1.2}
+.mn.m-dept{width:254px;height:54px;border-radius:14px;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 30px 0 10px;box-shadow:0 6px 14px -12px rgba(0,77,93,.5)}
+.mn.m-dept .ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tealBtn);color:#fff}
+.mn.m-dept b{display:block;font-size:13px;line-height:1.2;color:var(--deep)}
+.mn.m-dept .s{display:block;font-size:12px;color:var(--soft)}
+.mn.m-role{width:232px;height:34px;border-radius:999px;background:var(--mint);color:var(--chip);font-size:13.5px;display:flex;align-items:center;padding:0 16px;white-space:nowrap}
+.mn.can:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 35%,transparent)}
+.mn.hit{box-shadow:0 0 0 4px var(--sky)}
+.tg{position:absolute;right:-15px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,40,50,.3)}
+.mn.m-root .tg{background:var(--green);color:var(--greenInk)}
+.mctl{position:absolute;right:16px;bottom:16px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 10px 24px -14px rgba(0,40,50,.5);cursor:default}
+.mctl button{min-width:42px;height:42px;border:0;background:var(--panel);color:var(--deep);border-radius:10px;font-weight:700;font-size:14px;padding:0 12px;cursor:pointer}
+.mctl button:hover{background:#e3f1f6}
+#mIn,#mOut{font-size:20px;padding:0}
 .scrim{position:fixed;inset:0;background:rgba(0,40,50,.38);z-index:40;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 body.dr .scrim,body.ab .scrim{opacity:1;visibility:visible}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);z-index:41;box-shadow:-12px 0 30px -12px rgba(0,40,50,.4);transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column}
@@ -192,6 +222,8 @@ body.ab .about{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
  .mg{gap:8px}.g1{grid-area:1/1}.g2{grid-area:2/1}.g3{grid-area:1/2/3/3}
  .mhead{min-height:0;padding:8px;gap:8px}.mhead .c{width:24px;height:24px;font-size:13px}.mhead b{font-size:14px}.mhead small{font-size:11.5px}
  .mlist{padding:6px;gap:4px}.chip{min-height:34px;padding:5px 8px;font-size:11.5px}.chip .di{display:none}
+ .tabs button{padding:6px 4px;font-size:13px;white-space:nowrap}
+ .mctl{left:10px;right:10px;bottom:10px;justify-content:center;gap:4px;padding:5px}.mctl button{height:38px;min-width:38px;padding:0 9px;font-size:13px}
  .drawer{top:auto;width:100%;max-height:85%;border-radius:18px 18px 0 0;transform:translateY(102%)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}.ld .ecg{stroke-dashoffset:0}}
@@ -213,6 +245,7 @@ body.ab .about{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
   <div class="tabs" role="tablist" aria-label="View">
     <button role="tab" id="tabWalk" aria-selected="true" type="button">Walk the journey</button>
     <button role="tab" id="tabMap" aria-selected="false" type="button">Full map</button>
+    <button role="tab" id="tabMind" aria-selected="false" type="button">Journey map</button>
   </div>
   <div class="search" id="searchBox">
     <label class="sr" for="q">Search departments and roles</label>
@@ -228,6 +261,16 @@ body.ab .about{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
     <div class="stage" id="stage"></div>
   </section>
   <section class="map" id="mapView" hidden></section>
+  <section class="mind" id="mindView" hidden aria-label="Journey map">
+    <div class="world" id="world"><svg class="mw" id="mwires" width="1" height="1" aria-hidden="true"></svg></div>
+    <div class="mctl">
+      <button type="button" id="mExpand" title="Open every branch">Expand all</button>
+      <button type="button" id="mCollapse" title="Show stages only">Collapse all</button>
+      <button type="button" id="mOut" aria-label="Zoom out" title="Zoom out">&minus;</button>
+      <button type="button" id="mIn" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" id="mFit" title="Fit the whole map on screen">Fit</button>
+    </div>
+  </section>
 </main>
 
 <div class="scrim" id="scrim"></div>
@@ -403,12 +446,74 @@ function renderMap(){
    <div class="mlist">${s.depts.map((d,di)=>`<button class="chip" type="button" data-si="${i}" data-di="${di}" aria-expanded="${state.drawer===i+"-"+di}">${icon(d.i,18)}<span>${hl(d.n,state.q)}</span><span class="n">${d.r.length||"–"}</span></button>`).join("")}</div></div>`};
   $("mapView").innerHTML=[[0,1],[2],[3,4,5]].map((g,k)=>`<div class="mg g${k+1}">${g.map(col).join("")}</div>`).join("");
 }
-function render(anim){
-  $("walk").hidden=state.view!=="walk";$("mapView").hidden=state.view!=="map";
-  $("tabWalk").setAttribute("aria-selected",state.view==="walk");$("tabMap").setAttribute("aria-selected",state.view==="map");
-  if(state.view==="walk"){renderSteps();renderStage(anim)}else renderMap();
+/* Journey map: a left-to-right mind map, root > stages > departments > roles */
+const MIND={id:"root",type:"root",kids:STAGES.map((s,si)=>({id:"s"+si,type:"stage",si,label:s.name,kids:s.depts.map((d,di)=>({id:`s${si}d${di}`,type:"dept",si,di,label:d.n,kids:d.r.map((r,ri)=>({id:`s${si}d${di}r${ri}`,type:"role",label:r.t,kids:[]}))}))}))};
+const DIM={root:{x:0,w:280,h:100,g:0},stage:{x:370,w:252,h:66,g:28},dept:{x:706,w:254,h:54,g:14},role:{x:1050,w:232,h:34,g:8}};
+const MW=DIM.role.x+DIM.role.w+20,WIRE={stage:"#0087ae",dept:"#00bae7",role:"#8cc867"};
+const NODES=[],collapsed=new Set(),view={s:1,tx:0,ty:0};let mindReady=false,mindAnim=0;
+const mind=$("mindView"),world=$("world"),wires=$("mwires");
+(function build(n,parent){
+  n.parent=parent;NODES.push(n);
+  const el=document.createElement("div");el.className="mn m-"+n.type+(n.kids.length?" can":"");n.el=el;
+  if(n.type==="root")el.innerHTML=`<b>Customer Journey</b><span>${STAGES.length} stages · ${ALL.length} departments · ${STAGES.reduce((a,s)=>a+roleCount(s),0)} roles</span>`;
+  else if(n.type==="stage")el.innerHTML=`<span class="k">Stage ${n.si+1}</span><b>${esc(n.label)}</b><span class="s">${plural(n.kids.length,"department")}</span>`;
+  else if(n.type==="dept")el.innerHTML=`<span class="ic">${icon(STAGES[n.si].depts[n.di].i,18)}</span><span><b>${esc(n.label)}</b><span class="s">${n.kids.length?plural(n.kids.length,"role"):"No sub-roles"}</span></span>`;
+  else el.textContent=n.label;
+  if(n.kids.length){n.tg=document.createElement("span");n.tg.className="tg";el.appendChild(n.tg);el.setAttribute("role","button");el.tabIndex=0}
+  world.appendChild(el);
+  if(parent){n.path=document.createElementNS("http://www.w3.org/2000/svg","path");n.path.setAttribute("stroke",WIRE[n.type]);wires.appendChild(n.path)}
+  n.kids.forEach(k=>build(k,n));
+})(MIND,null);
+function measure(n){const open=n.kids.length&&!collapsed.has(n.id);let ch=0;if(open)n.kids.forEach((k,i)=>{ch+=measure(k)+(i?DIM[k.type].g:0)});n.CH=ch;n.H=Math.max(DIM[n.type].h,ch);return n.H}
+function hideUnder(n,a){n.vis=false;n.X=a.X+DIM[a.type].w-DIM[n.type].w/2;n.Y=a.Y;n.kids.forEach(k=>hideUnder(k,a))}
+function place(n,top){n.vis=true;n.X=DIM[n.type].x;n.Y=top+n.H/2;const open=n.kids.length&&!collapsed.has(n.id);let y=top+(n.H-n.CH)/2;n.kids.forEach((k,i)=>{if(open){if(i)y+=DIM[k.type].g;place(k,y);y+=k.H}else hideUnder(k,n)})}
+function drawMind(){
+  NODES.forEach(n=>{const d=DIM[n.type];n.el.style.transform=`translate(${n.cx}px,${n.cy-d.h/2}px)`;
+    if(n.path){const p=n.parent,x1=p.cx+DIM[p.type].w+(p.kids.length?15:0),y1=p.cy,x2=n.cx,y2=n.cy,dx=Math.max(30,(x2-x1)/2);n.path.setAttribute("d",`M${x1} ${y1}C${x1+dx} ${y1} ${x2-dx} ${y2} ${x2} ${y2}`)}});
+  world.style.transform=`translate(${view.tx}px,${view.ty}px) scale(${view.s})`;
 }
-function setHash(){const h=state.view==="map"?"#map":"#stage-"+(state.stage+1);if(location.hash!==h)history.replaceState(null,"",h)}
+function mindLayout(focus,instant){
+  measure(MIND);place(MIND,0);
+  NODES.forEach(n=>{n.el.classList.toggle("gone",!n.vis);if(n.path)n.path.classList.toggle("off",!n.vis);if(n.tg){const c=collapsed.has(n.id);n.tg.textContent=c?"+"+n.kids.length:"−";n.el.setAttribute("aria-expanded",!c)}});
+  const tyTo=focus?view.ty+(focus.cy-focus.Y)*view.s:view.ty;
+  if(instant||matchMedia("(prefers-reduced-motion: reduce)").matches){NODES.forEach(n=>{n.cx=n.X;n.cy=n.Y});view.ty=tyTo;drawMind();return}
+  const from=NODES.map(n=>[n.cx,n.cy]),ty0=view.ty,t0=performance.now(),id=++mindAnim;
+  const step=t=>{if(id!==mindAnim)return;const k=Math.min(1,(t-t0)/380),e=1-Math.pow(1-k,3);
+    NODES.forEach((n,i)=>{n.cx=from[i][0]+(n.X-from[i][0])*e;n.cy=from[i][1]+(n.Y-from[i][1])*e});view.ty=ty0+(tyTo-ty0)*e;drawMind();if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+function mindFit(min){
+  const cw=mind.clientWidth,ch=mind.clientHeight,H=MIND.H,f=Math.min((cw-48)/MW,(ch-48)/H);
+  view.s=Math.max(min||.3,Math.min(1,f));
+  view.tx=MW*view.s<cw?(cw-MW*view.s)/2:narrow()?12:24;
+  view.ty=H*view.s<ch?(ch-H*view.s)/2:24;
+  drawMind();
+}
+function mindZoom(f,px,py){const ns=Math.max(.3,Math.min(1.6,view.s*f));if(px==null){px=mind.clientWidth/2;py=mind.clientHeight/2}view.tx=px-(px-view.tx)*ns/view.s;view.ty=py-(py-view.ty)*ns/view.s;view.s=ns;drawMind()}
+function mindHits(){NODES.forEach(n=>n.el.classList.toggle("hit",!!state.q&&!!n.label&&n.label.toLowerCase().includes(state.q)))}
+function renderMind(){
+  if(!mindReady||mind.clientWidth!==mindW){mindW=mind.clientWidth;if(!mindReady){mindReady=true;mindLayout(null,true)}mindFit(.62)}
+  mindHits();
+}
+let mindW=0;window.addEventListener("resize",()=>{if(!mindReady||state.view!=="mind"||mind.clientWidth===mindW)return;mindW=mind.clientWidth;mindFit(.62)});
+function toggleNode(n){if(!n||!n.kids.length)return;collapsed.has(n.id)?collapsed.delete(n.id):collapsed.add(n.id);mindLayout(n)}
+world.addEventListener("click",e=>{const el=e.target.closest(".mn.can");if(!el||mind.moved)return;toggleNode(NODES.find(n=>n.el===el))});
+world.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const el=e.target.closest(".mn.can");if(el){e.preventDefault();toggleNode(NODES.find(n=>n.el===el))}});
+let drag=null;
+mind.addEventListener("pointerdown",e=>{if(e.target.closest(".mctl"))return;drag={x:e.clientX,y:e.clientY,tx:view.tx,ty:view.ty};mind.moved=false});
+window.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!mind.moved&&Math.hypot(dx,dy)<5)return;if(!mind.moved){mind.moved=true;mind.classList.add("drag")}view.tx=drag.tx+dx;view.ty=drag.ty+dy;drawMind()});
+window.addEventListener("pointerup",()=>{if(!drag)return;drag=null;mind.classList.remove("drag");setTimeout(()=>{mind.moved=false},0)});
+mind.addEventListener("wheel",e=>{e.preventDefault();if(e.ctrlKey||e.metaKey){const r=mind.getBoundingClientRect();mindZoom(Math.exp(-e.deltaY*.0025),e.clientX-r.left,e.clientY-r.top)}else{view.tx-=e.deltaX;view.ty-=e.deltaY;drawMind()}},{passive:false});
+$("mIn").onclick=()=>mindZoom(1.2);$("mOut").onclick=()=>mindZoom(1/1.2);$("mFit").onclick=()=>mindFit();
+$("mExpand").onclick=()=>{collapsed.clear();mindLayout(null)};
+$("mCollapse").onclick=()=>{collapsed.clear();MIND.kids.forEach(s=>collapsed.add(s.id));mindLayout(null,true);mindFit(.62)};
+
+function render(anim){
+  $("walk").hidden=state.view!=="walk";$("mapView").hidden=state.view!=="map";mind.hidden=state.view!=="mind";
+  $("tabWalk").setAttribute("aria-selected",state.view==="walk");$("tabMap").setAttribute("aria-selected",state.view==="map");$("tabMind").setAttribute("aria-selected",state.view==="mind");
+  if(state.view==="walk"){renderSteps();renderStage(anim)}else if(state.view==="map")renderMap();else renderMind();
+}
+function setHash(){const h=state.view==="map"?"#map":state.view==="mind"?"#journey":"#stage-"+(state.stage+1);if(location.hash!==h)history.replaceState(null,"",h)}
 function go(i){const n=Math.max(0,Math.min(STAGES.length-1,i));const changed=n!==state.stage||state.view!=="walk";state.stage=n;state.sel=0;state.view="walk";setHash();render(changed)}
 
 function renderResults(){
@@ -473,7 +578,8 @@ $("aboutBtn").onclick=openAbout;$("aClose").onclick=closeAbout;
 $("sBtn").onclick=()=>{const o=$("top").classList.toggle("sopen");if(o)q.focus();else clearSearch()};
 $("tabWalk").onclick=()=>{if(state.view!=="walk"){state.view="walk";setHash();render(true)}};
 $("tabMap").onclick=()=>{if(state.view!=="map"){state.view="map";setHash();render()}};
-q.addEventListener("input",()=>{state.q=q.value.trim().toLowerCase();$("searchBox").classList.toggle("on",!!q.value);if(state.view==="walk")renderSteps();else renderMap();renderResults()});
+$("tabMind").onclick=()=>{if(state.view!=="mind"){state.view="mind";setHash();render()}};
+q.addEventListener("input",()=>{state.q=q.value.trim().toLowerCase();$("searchBox").classList.toggle("on",!!q.value);if(state.view==="walk")renderSteps();else if(state.view==="map")renderMap();else mindHits();renderResults()});
 q.addEventListener("focus",()=>{if(state.q)renderResults()});
 $("clearQ").onclick=()=>{clearSearch();render();q.focus()};
 document.addEventListener("click",e=>{if(!$("searchBox").contains(e.target))sres.hidden=true});
@@ -490,7 +596,7 @@ let wasNarrow=narrow();
 window.addEventListener("resize",()=>{const n=narrow();if(n!==wasNarrow){wasNarrow=n;if(!n&&state.view==="walk"&&document.body.classList.contains("dr"))closeDrawer();if(state.view==="walk")renderStage(false)}});
 function fromHash(){
   const h=location.hash.slice(1),m=/^stage-([1-6])$/.exec(h);
-  if(h==="map")state.view="map";else{state.view="walk";if(m)state.stage=+m[1]-1}
+  if(h==="map")state.view="map";else if(h==="journey")state.view="mind";else{state.view="walk";if(m)state.stage=+m[1]-1}
   render(true);
 }
 window.addEventListener("hashchange",fromHash);

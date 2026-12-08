@@ -10,8 +10,9 @@ The whole app fits one screen: the page itself never scrolls.
 - **Walk the journey**: click a numbered stage (or use the left/right arrow keys). Under the stage line is a picture of that stage (car park, reception, consultation room, lab, pharmacy, ward), then its departments as tiles with icons; tap a tile to see its roles. On phones the roles open in a bottom sheet.
 - **Search**: type a role or department (for example "nurse", "cashier", "lab"). Matching stages light up with a count, and each result jumps straight to its department.
 - **Full map**: all six stages on one screen, departments closed. Click a department and its roles open in a panel on the right, with Previous / Next to move through every department. Click a stage heading to walk that stage.
+- **Journey map**: a mind map that branches left to right: Customer Journey → stages → departments → roles (for example Entrance → Car Park → Security officer). Everything is open from the start. Click any node, or its round badge, to collapse it (the badge shows `+N` hidden items) or open it again. Use **Expand all** / **Collapse all**, drag to move around, use `−` / `+` (or Ctrl + scroll) to zoom, and **Fit** to see the whole map. Search highlights matching nodes.
 - **About**: the "i" button holds the board's description and the totals.
-- **Shareable links**: `#stage-1` … `#stage-6` and `#map` open a specific view.
+- **Shareable links**: `#stage-1` … `#stage-6`, `#map` and `#journey` open a specific view.
 
 ## The six stages
 
