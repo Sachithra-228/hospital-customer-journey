@@ -14,9 +14,9 @@
    COLOUR white ground, Medihelp teal #0087ae, deep teal #004d5d, sky #00bae7, green #8cc867
    TYPE Segoe UI (Open Sans fallback), as on the Medihelp site
    LAYOUT top bar, stepper, then picture card left and departments right; the page itself never scrolls */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06242c);--ink:light-dark(#0a1f26,#e4f1f4);--soft:light-dark(#4f6670,#9dbac3);--line:light-dark(#dbe7ec,#1c414b);--panel:light-dark(#f2f8fa,#0a2f38);--teal:light-dark(#0087ae,#2bb5dc);--deep:light-dark(#004d5d,#bfe9f5);--tealBtn:#0087ae;--sky:#00bae7;--green:#8cc867;--greenInk:#2f5d17;--mint:#d6f0dd;--lav:#e7defa;--peach:#ffdfc4;--chip:#14202b;--mark:light-dark(#fff1a6,#6b5d00);--gut:max(3vw,16px)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* Always the white hospital look, also when the device is in dark mode. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root{--bg:#ffffff;--ink:#0a1f26;--soft:#4f6670;--line:#dbe7ec;--panel:#f2f8fa;--teal:#0087ae;--deep:#004d5d;--tealBtn:#0087ae;--sky:#00bae7;--green:#8cc867;--greenInk:#2f5d17;--mint:#d6f0dd;--lav:#e7defa;--peach:#ffdfc4;--chip:#14202b;--mark:#fff1a6;--gut:max(3vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI","Open Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -104,7 +104,7 @@ main{flex:1;min-height:0;display:flex}
 .tile[aria-pressed=true] .ic{background:rgba(255,255,255,.2);color:#fff}
 .tile.flash{animation:flash 1.3s ease}
 @keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--green)}100%{box-shadow:0 0 0 0 transparent}}
-.detail{flex:1 1 auto;min-height:150px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.detail{flex:0 1 auto;min-height:150px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
 .dhd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .dhd .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--tealBtn);color:#fff}
 .dhd .ds{margin:0;font-size:13px;color:var(--soft)}
